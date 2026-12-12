@@ -179,7 +179,7 @@ function syncAuthUI(){
  document.getElementById('sellerBtn').hidden=!show;
  document.getElementById('profileBtn').hidden=!show;
  document.querySelectorAll('[data-action="become-seller"]').forEach(el=>{el.hidden=!show});
- const sellerLink=document.querySelector('[data-action="seller-space"]');if(sellerLink)sellerLink.hidden=!show;
+ const sellerLink=document.querySelector('[data-action="seller-space"]');if(sellerLink)sellerLink.hidden=true;
  document.getElementById('mobileAccountBtn').hidden=show;document.getElementById('mobileProfileBtn').hidden=!show;if(show)document.getElementById('profileBtn').textContent='Mon espace';
 }
 function setAuth(name){signed=true;userName=(name||'').trim()||'Client Togo';persistDemoSession();syncAuthUI()}
