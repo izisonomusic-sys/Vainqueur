@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103f35">
+<meta name="description" content="Togo Shopping — la marketplace locale pour acheter et vendre au Togo.">
+<title>Togo Shopping — Achetez local, simplement</title>
+<style>
+:root{--ink:#152b27;--muted:#687a74;--green:#124b3d;--green2:#1d6954;--mint:#eaf4ef;--gold:#efad43;--line:#e5ece8;--paper:#f7f9f7;--white:#fff;--shadow:0 12px 34px #123d2b12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1200px;margin:auto;padding:0 24px}
+.preview{background:#fff5e5;color:#725019;text-align:center;padding:8px 12px;font-size:12px;font-weight:700;letter-spacing:.02em}
+.header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.top{height:76px;display:flex;align-items:center;gap:28px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green);font-weight:900;font-size:21px;white-space:nowrap}.brandmark{width:38px;height:38px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:#fff;font-weight:900;font-size:17px;box-shadow:0 5px 12px #124b3d24}.search{flex:1;display:flex;background:#f5f8f6;border:1px solid var(--line);border-radius:13px;height:44px;overflow:hidden}.search input{border:0;background:transparent;outline:0;flex:1;padding:0 15px;min-width:0}.search button{border:0;background:var(--green);color:#fff;padding:0 18px;font-weight:700}.actions{display:flex;gap:10px;align-items:center}.ghost,.cartbtn{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:10px 13px;font-weight:700}.cartbtn{position:relative}.count{background:var(--gold);color:#3b2a0d;font-size:11px;border-radius:99px;padding:1px 6px;margin-left:5px}
+.nav{display:flex;align-items:center;gap:8px;padding:0 0 12px;overflow:auto}.nav button{white-space:nowrap;border:0;background:transparent;color:var(--muted);padding:7px 12px;border-radius:9px;font-size:13px;font-weight:700}.nav button.active,.nav button:hover{background:var(--mint);color:var(--green)}
+.hero{margin:27px auto 22px;background:linear-gradient(115deg,#103f35,#1b6953 67%,#307a5e);border-radius:24px;min-height:260px;color:#fff;display:grid;grid-template-columns:1.3fr .7fr;overflow:hidden;position:relative}.hero-copy{padding:38px 42px;max-width:680px;z-index:1}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:#c8e4d6;font-weight:800}.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.08;margin:10px 0 14px;letter-spacing:-.04em}.hero p{color:#deeee7;max-width:490px;margin:0 0 22px}.primary{border:0;border-radius:11px;background:var(--gold);color:#3d2b0d;padding:12px 18px;font-weight:800;box-shadow:0 5px 14px #091f1930}.hero-art{display:grid;place-items:center;font-size:110px;opacity:.95;background:radial-gradient(circle at 50% 50%,#b1d6c344,transparent 65%);position:relative}.hero-art:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff35;border-radius:50%;box-shadow:0 0 0 28px #ffffff0d,0 0 0 56px #ffffff08}
+.pills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 28px}.pill{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:11px;align-items:center;text-align:left}.pill .ico{width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:20px}.pill b{display:block;font-size:13px}.pill small{color:var(--muted);font-size:11px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:25px 0 14px}.sectionhead h2{margin:0;font-size:23px;letter-spacing:-.03em}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:13px}.textbtn{border:0;background:transparent;color:var(--green2);font-weight:800}
+.categories{display:flex;gap:9px;overflow:auto;padding:2px 0 8px}.cat{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 14px;color:var(--muted);white-space:nowrap;font-weight:700;font-size:12px}.cat.active{background:var(--green);border-color:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.product{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s;box-shadow:0 2px 8px #123d2b05}.product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.photo{height:165px;background:linear-gradient(135deg,#edf4ef,#e4eee8);display:grid;place-items:center;font-size:68px;position:relative}.tag{position:absolute;top:11px;left:11px;border-radius:99px;background:#fff;padding:5px 8px;font-size:10px;font-weight:800;color:var(--green)}.productbody{padding:13px}.store{font-size:11px;color:var(--muted);margin-bottom:5px}.product h3{font-size:14px;margin:0 0 7px;line-height:1.35;min-height:38px}.price{font-weight:900;color:var(--green);font-size:17px}.old{font-size:11px;color:#98a49e;text-decoration:line-through;margin-left:5px}.rating{font-size:11px;color:#a26d19;margin:6px 0 11px}.add{width:100%;border:1px solid #cbdcd3;background:#f5faf6;color:var(--green);border-radius:9px;padding:9px;font-size:12px;font-weight:800}.add:hover{background:var(--green);color:#fff}
+.banner{display:flex;justify-content:space-between;gap:18px;align-items:center;background:#edf5f0;border:1px solid #dbe9e0;border-radius:18px;padding:22px 25px;margin:28px 0}.banner h3{margin:0 0 4px;font-size:18px}.banner p{margin:0;color:var(--muted);font-size:13px}.outline{background:#fff;border:1px solid #bfd4c8;color:var(--green);border-radius:10px;padding:10px 14px;font-weight:800;white-space:nowrap}
+.rolebar{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:7px;overflow:auto}.rolebar button{border:0;background:transparent;color:var(--muted);border-radius:9px;padding:9px 14px;font-size:12px;font-weight:800;white-space:nowrap}.rolebar button.active{background:var(--green);color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:15px 0 32px}.dashhead{display:flex;justify-content:space-between;align-items:start;gap:15px;margin-bottom:18px}.dashhead h2{margin:0;font-size:22px}.dashhead p{color:var(--muted);margin:4px 0 0;font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fbfcfb}.stat small{color:var(--muted);font-weight:600}.stat strong{font-size:24px;display:block;margin-top:4px;color:var(--green)}.tablewrap{overflow:auto;margin-top:18px}table{width:100%;border-collapse:collapse;min-width:540px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:800;background:#fbfcfb}.status{display:inline-block;border-radius:99px;padding:4px 8px;background:#edf6ef;color:#27623f;font-size:10px;font-weight:800}.smallbtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:800;color:var(--green)}
+.footer{background:#102f28;color:#dce9e2;padding:35px 0 25px;margin-top:38px}.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}.footer p,.footer small{color:#aac1b6;font-size:12px}.footer strong{color:#fff}.footbottom{border-top:1px solid #ffffff22;margin-top:25px;padding-top:18px;color:#aac1b6;font-size:11px;display:flex;justify-content:space-between;gap:10px}
+.modalback{position:fixed;inset:0;background:#0b211bd9;z-index:60;display:none;align-items:center;justify-content:center;padding:18px}.modalback.open{display:flex}.modal{background:#fff;border-radius:18px;max-width:470px;width:100%;padding:24px;box-shadow:0 20px 70px #0003}.modal h2{margin:0 0 5px}.modal p{color:var(--muted);font-size:13px}.modal input,.modal select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;margin:6px 0 12px;outline-color:var(--green)}.modalrow{display:flex;gap:10px;margin-top:8px}.modalrow>*{flex:1}.close{float:right;border:0;background:#f1f5f2;border-radius:9px;padding:7px 10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#153e33;color:#fff;border-radius:99px;padding:12px 18px;font-size:12px;font-weight:700;z-index:80;transition:.25s;box-shadow:var(--shadow)}.toast.show{transform:translateX(-50%) translateY(0)}
+.hidden{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pills{grid-template-columns:repeat(2,1fr)}.top{gap:14px}.hero{grid-template-columns:1fr .45fr}.hero-art{font-size:75px}}
+@media(max-width:640px){.wrap{padding:0 15px}.top{height:auto;min-height:66px;flex-wrap:wrap;padding:12px 0;gap:10px}.brand{font-size:18px}.brandmark{width:34px;height:34px}.search{order:3;flex-basis:100%;height:42px}.actions{margin-left:auto}.ghost{display:none}.nav{padding-bottom:9px}.hero{margin-top:16px;min-height:0;grid-template-columns:1fr}.hero-copy{padding:27px 23px}.hero h1{font-size:32px}.hero-art{display:none}.pills{gap:8px}.pill{padding:11px}.pill .ico{width:32px;height:32px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:125px;font-size:51px}.productbody{padding:10px}.product h3{font-size:12px}.price{font-size:15px}.banner{padding:17px;align-items:start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.panel{padding:15px}.dashhead{display:block}.dashhead .outline{margin-top:12px}.footgrid{grid-template-columns:1fr;gap:18px}.footbottom{flex-direction:column}.sectionhead h2{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="preview">VERSION DE DÉMONSTRATION · Les comptes, paiements, commandes et livraisons ne sont pas encore connectés au serveur.</div>
+<header class="header">
+ <div class="wrap">
+  <div class="top">
+   <a class="brand" href="#"><span class="brandmark">TS</span> Togo Shopping</a>
+   <form class="search" id="searchForm"><input id="searchInput" placeholder="Que recherchez-vous aujourd’hui ?" aria-label="Rechercher"><button>Rechercher</button></form>
+   <div class="actions"><button class="ghost" id="loginBtn">Se connecter</button><button class="cartbtn" id="cartBtn">Panier <span class="count" id="cartCount">0</span></button></div>
+  </div>
+  <nav class="nav">
+   <button class="active" data-view="shop">Accueil</button><button data-view="shop">Boutique</button><button data-view="seller">Espace vendeur</button><button data-view="courier">Espace livreur</button><button data-view="admin">Administration</button>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+<section id="shopView">
+ <div class="hero">
+  <div class="hero-copy"><div class="eyebrow">Le commerce local, à portée de main</div><h1>Tout ce qu’il vous faut,<br>près de chez vous.</h1><p>Découvrez des boutiques togolaises, comparez les offres et échangez directement avec les vendeurs.</p><button class="primary" id="browseBtn">Découvrir les produits →</button></div>
+  <div class="hero-art" aria-hidden="true">🛍️</div>
+ </div>
+ <div class="pills">
+  <div class="pill"><span class="ico">🇹🇬</span><span><b>Vendeurs au Togo</b><small>Des boutiques locales</small></span></div>
+  <div class="pill"><span class="ico">💬</span><span><b>Contact direct</b><small>Messagerie et WhatsApp</small></span></div>
+  <div class="pill"><span class="ico">🚚</span><span><b>Livraison flexible</b><small>Livraison ou retrait</small></span></div>
+  <div class="pill"><span class="ico">🔒</span><span><b>Achat encadré</b><small>Suivi des commandes</small></span></div>
+ </div>
+ <div class="sectionhead"><div><h2>Explorer les catégories</h2><p>Choisissez un univers et trouvez ce qu’il vous faut.</p></div></div>
+ <div class="categories" id="categories">
+  <button class="cat active" data-cat="Tout">Tout voir</button><button class="cat" data-cat="Téléphones">📱 Téléphones</button><button class="cat" data-cat="Mode">👕 Mode</button><button class="cat" data-cat="Maison">🏠 Maison</button><button class="cat" data-cat="Beauté">✨ Beauté</button><button class="cat" data-cat="Électronique">🔌 Électronique</button><button class="cat" data-cat="Alimentation">🥑 Alimentation</button>
+ </div>
+ <div class="sectionhead"><div><h2>À découvrir</h2><p>Quelques exemples de produits pour la maquette.</p></div><button class="textbtn" id="resetFilters">Tout afficher →</button></div>
+ <div class="grid" id="productGrid"></div>
+ <div class="banner"><div><h3>Vous avez une boutique au Togo ?</h3><p>Présentez vos produits et développez vos ventes avec votre propre espace vendeur.</p></div><button class="outline" data-goto="seller">Ouvrir mon espace vendeur</button></div>
+</section>
+<section id="dashboardView" class="hidden">
+ <div class="sectionhead"><div><h2>Espaces de gestion</h2><p>Une seule plateforme, des espaces adaptés à chaque rôle.</p></div></div>
+ <div class="rolebar"><button class="active" data-role="seller">🏪 Vendeur</button><button data-role="courier">🚚 Livreur</button><button data-role="admin">🛡️ Administration</button></div>
+ <div id="dashboardContent"></div>
+</section>
+</main>
+<footer class="footer"><div class="wrap">
+ <div class="footgrid"><div><div class="brand" style="color:#fff"><span class="brandmark" style="background:#efad43;color:#3d2b0d">TS</span> Togo Shopping</div><p>Une marketplace pensée pour rapprocher les clients, les boutiques et les livreurs au Togo.</p></div><div><strong>Découvrir</strong><p>Catégories<br>Boutiques<br>Comment ça marche</p></div><div><strong>Assistance</strong><p>Centre d’aide<br>Contact<br>Conditions d’utilisation</p></div></div>
+ <div class="footbottom"><span>© 2026 Togo Shopping — Maquette de démonstration.</span><span>Conçu pour le commerce local au Togo 🇹🇬</span></div>
+</div></footer>
+<div class="modalback" id="modalBack"><div class="modal" role="dialog" aria-modal="true"><button class="close" id="modalClose">✕</button><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const products=[
+ {id:1,name:"Smartphone Android 128 Go",store:"Tech Avenue · Lomé",cat:"Téléphones",price:79500,old:89000,emoji:"📱",tag:"Offre du jour",rating:"★ 4,8"},
+ {id:2,name:"Ensemble traditionnel élégant",store:"La Boutique d’Afi · Adidogomé",cat:"Mode",price:18000,emoji:"👗",tag:"Populaire",rating:"★ 4,7"},
+ {id:3,name:"Mixeur multifonction",store:"Maison Pratique · Agoè",cat:"Maison",price:24500,emoji:"🥤",tag:"Bon rapport qualité-prix",rating:"★ 4,6"},
+ {id:4,name:"Sac à main quotidien",store:"Élégance Togo · Lomé",cat:"Mode",price:12500,emoji:"👜",tag:"Nouveau",rating:"★ 4,9"},
+ {id:5,name:"Écouteurs sans fil",store:"Tech Avenue · Lomé",cat:"Électronique",price:9500,emoji:"🎧",tag:"Populaire",rating:"★ 4,5"},
+ {id:6,name:"Soin visage naturel",store:"Nature & Beauté · Bè",cat:"Beauté",price:7000,emoji:"🧴",tag:"Fabrication locale",rating:"★ 4,8"},
+ {id:7,name:"Panier de produits frais",store:"Marché Frais · Tokoin",cat:"Alimentation",price:8500,emoji:"🥑",tag:"Frais du jour",rating:"★ 4,7"},
+ {id:8,name:"Lampe LED rechargeable",store:"Maison Pratique · Agoè",cat:"Maison",price:6500,emoji:"💡",tag:"Utile au quotidien",rating:"★ 4,6"}
+];
+let cart=[];let activeCategory="Tout";let activeRole="seller";let query="";
+const fmt=n=>new Intl.NumberFormat("fr-FR").format(n)+" FCFA";
+const grid=document.getElementById("productGrid");
+function drawProducts(){
+ const list=products.filter(p=>(activeCategory==="Tout"||p.cat===activeCategory)&&(p.name+" "+p.store+" "+p.cat).toLowerCase().includes(query.toLowerCase()));
+ grid.innerHTML=list.length?list.map(p=>'<article class="product"><div class="photo"><span>'+p.emoji+'</span><span class="tag">'+p.tag+'</span></div><div class="productbody"><div class="store">'+p.store+'</div><h3>'+p.name+'</h3><div><span class="price">'+fmt(p.price)+'</span>'+(p.old?'<span class="old">'+fmt(p.old)+'</span>':'')+'</div><div class="rating">'+p.rating+' · Vendeur au Togo</div><button class="add" data-add="'+p.id+'">Ajouter au panier</button></div></article>').join(""):'<p>Aucun produit ne correspond à votre recherche.</p>';
+}
+function toast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300)}
+function addCart(id){cart.push(products.find(p=>p.id===id));document.getElementById("cartCount").textContent=cart.length;toast("Produit ajouté au panier (démo).")}
+function openModal(title,body){document.getElementById("modalBody").innerHTML='<h2>'+title+'</h2>'+body;document.getElementById("modalBack").classList.add("open")}
+function closeModal(){document.getElementById("modalBack").classList.remove("open")}
+function cartModal(){const total=cart.reduce((s,p)=>s+p.price,0);openModal("Votre panier",cart.length?'<p>'+cart.length+' article(s) dans votre panier.</p>'+cart.map(p=>'<p>'+p.emoji+' '+p.name+' — <b>'+fmt(p.price)+'</b></p>').join("")+'<hr><h3>Total indicatif : '+fmt(total)+'</h3><p>Le paiement et la commande ne sont pas actifs dans cette version de démonstration.</p><button class="primary" id="checkoutDemo">Continuer (aperçu)</button>':'<p>Votre panier est vide pour le moment.</p>');const b=document.getElementById("checkoutDemo");if(b)b.onclick=()=>toast("Le paiement sera activé après connexion du backend.")}
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-add]");if(a)addCart(Number(a.dataset.add));
+ const c=e.target.closest("[data-cat]");if(c){activeCategory=c.dataset.cat;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===c));drawProducts()}
+ const v=e.target.closest("[data-view]");if(v){if(v.dataset.view==="shop")showShop();else showRole(v.dataset.view)}
+ const g=e.target.closest("[data-goto]");if(g)showRole(g.dataset.goto);
+ const r=e.target.closest("[data-role]");if(r){activeRole=r.dataset.role;document.querySelectorAll("[data-role]").forEach(x=>x.classList.toggle("active",x===r));drawDashboard()}
+});
+function showShop(){document.getElementById("shopView").classList.remove("hidden");document.getElementById("dashboardView").classList.add("hidden");document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view==="shop"))}
+function showRole(role){activeRole=role;document.getElementById("shopView").classList.add("hidden");document.getElementById("dashboardView").classList.remove("hidden");document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===role));document.querySelectorAll("[data-role]").forEach(x=>x.classList.toggle("active",x.dataset.role===role));drawDashboard();window.scrollTo({top:0,behavior:"smooth"})}
+function drawDashboard(){
+ const root=document.getElementById("dashboardContent");
+ const views={
+ seller:{title:"Tableau de bord vendeur",desc:"Gérez votre boutique, vos produits et les commandes reçues.",stats:[["Produits publiés","24"],["Commandes reçues","08"],["À préparer","03"],["Ventes indicatives","185 000 F"]],rows:[["TS-1048","Smartphone Android","2","À préparer"],["TS-1046","Écouteurs sans fil","1","En livraison"],["TS-1041","Lampe LED","3","Terminée"]],button:"Ajouter un produit"},
+ courier:{title:"Espace livreur",desc:"Retrouvez vos missions attribuées et mettez à jour leur progression.",stats:[["Missions du jour","05"],["À récupérer","02"],["En cours","01"],["Livrées","02"]],rows:[["LIV-208","Adidogomé → Tokoin","Client A.","À récupérer"],["LIV-209","Agoè → Bè","Client B.","En cours"],["LIV-210","Bè → Nyékonakpoè","Client C.","À récupérer"]],button:"Voir mes missions"},
+ admin:{title:"Centre d’administration",desc:"Suivez les vendeurs, les commandes et les opérations de la marketplace.",stats:[["Vendeurs inscrits","126"],["À vérifier","08"],["Commandes","342"],["Incidents ouverts","03"]],rows:[["VEN-084","Boutique Afi","Téléphone vérifié","À examiner"],["VEN-085","Tech Avenue","Documents reçus","À examiner"],["VEN-086","Maison Pratique","Approuvé","Validé"]],button:"Examiner les demandes"}
+ };
+ const d=views[activeRole];
+ root.innerHTML='<div class="panel"><div class="dashhead"><div><h2>'+d.title+'</h2><p>'+d.desc+'</p></div><button class="outline" id="dashAction">'+d.button+'</button></div><div class="stats">'+d.stats.map(s=>'<div class="stat"><small>'+s[0]+'</small><strong>'+s[1]+'</strong></div>').join("")+'</div><div class="tablewrap"><table><thead><tr><th>Référence</th><th>Élément</th><th>Détail</th><th>Statut</th></tr></thead><tbody>'+d.rows.map(x=>'<tr>'+x.map((y,i)=>'<td>'+(i===3?'<span class="status">'+y+'</span>':y)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div><p style="font-size:11px;color:#8a9992;margin-top:15px">Données fictives de démonstration. Les changements réels seront enregistrés après activation de l’authentification et de la base de données.</p></div>';
+ document.getElementById("dashAction").onclick=()=>{if(activeRole==="seller")openModal("Ajouter un produit",'<label>Nom du produit</label><input placeholder="Ex. Sac à main"><label>Prix (FCFA)</label><input type="number" placeholder="Ex. 12000"><label>Catégorie</label><select><option>Mode</option><option>Maison</option><option>Téléphones</option></select><button class="primary" id="saveDemo">Enregistrer (aperçu)</button>');else toast("Cette action sera disponible avec les comptes actifs.");const b=document.getElementById("saveDemo");if(b)b.onclick=()=>{closeModal();toast("Formulaire de démonstration — aucune donnée sauvegardée.")}}
+}
+document.getElementById("categories").addEventListener("click",()=>{document.getElementById("productGrid").scrollIntoView({behavior:"smooth",block:"start"})});
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();query=document.getElementById("searchInput").value.trim();drawProducts()});
+document.getElementById("browseBtn").onclick=()=>document.getElementById("productGrid").scrollIntoView({behavior:"smooth"});
+document.getElementById("resetFilters").onclick=()=>{activeCategory="Tout";query="";document.getElementById("searchInput").value="";document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x.dataset.cat==="Tout"));drawProducts()};
+document.getElementById("cartBtn").onclick=cartModal;
+document.getElementById("loginBtn").onclick=()=>openModal("Connexion",'<p>La création de compte par téléphone et e-mail sera activée avec le backend.</p><label>Téléphone ou e-mail</label><input placeholder="+228 … ou nom@exemple.com"><label>Mot de passe</label><input type="password" placeholder="Votre mot de passe"><button class="primary" id="loginDemo">Continuer (aperçu)</button>');
+document.getElementById("modalClose").onclick=closeModal;document.getElementById("modalBack").addEventListener("click",e=>{if(e.target.id==="modalBack")closeModal()});
+drawProducts();drawDashboard();
+</script>
+</body>
+</html>
